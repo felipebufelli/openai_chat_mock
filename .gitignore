@@ -1,0 +1,6 @@
+/data/
+*.db
+*.exe
+/bin/
+.env
+*.log
