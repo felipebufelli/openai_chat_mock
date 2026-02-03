@@ -2,18 +2,18 @@
 
 Backend em Go que implementa um **mock do serviço Chat Completions** (estilo OpenAI): recebe mensagens, mantém histórico por conversa, persiste em SQLite e devolve respostas simuladas.
 
-## Arquitetura
+## 🏗 Arquitetura
 
 - **Clean Architecture (adaptada):** `cmd`, `internal` (domain, service, repository, http, infra), `pkg` (openai DTOs).
 - **Endpoint:** `POST /v1/chat/completions`
 - **Banco:** SQLite (conversas e mensagens persistidas).
 
-## Pré-requisitos
+## 📦 Pré-requisitos
 
 - Go 1.21+
 - Para build com SQLite: CGO habilitado (e compilador C no sistema, ex.: GCC, ou use Docker).
 
-## Como rodar
+## 🚀 Instalação e Execução
 
 ### Local
 
@@ -43,7 +43,7 @@ docker run -p 8080:8080 chat-completions-mock
 ```
 
 **Usar o banco com um cliente SQLite**  
-Para abrir o arquivo do banco no Beekeeper enquanto o app roda no Docker, monte um volume para que o SQLite fique em uma pasta do seu PC:
+Para abrir o arquivo do banco no cliente enquanto o app roda no Docker, monte um volume para que o SQLite fique em uma pasta do seu PC:
 
 ```bash
 # Windows 
@@ -53,7 +53,7 @@ docker run -p 8080:8080 -v <PROJECT_PATH>\data:/app/data chat-completions-mock
 docker run -p 8080:8080 -v $(pwd)/data:/app/data chat-completions-mock
 ```
 
-O arquivo do banco será `data/chat.db` no seu projeto. No Beekeeper: **Nova conexão** → **SQLite** → **File** → selecione `d:\neoSpace\data\chat.db` (ou o caminho da pasta `data` que você usou).
+O arquivo do banco será `data/chat.db` no seu projeto. No cliente: **Nova conexão** → **SQLite** → **File** → selecione `d:\neoSpace\data\chat.db` (ou o caminho da pasta `data` que você usou).
 
 Para remover o servidor:
 
@@ -61,7 +61,7 @@ Para remover o servidor:
 docker rm -f chat-mock
 ```
 
-## API
+## 🛠 APIS
 
 ### POST /v1/chat/completions
 
@@ -123,7 +123,7 @@ Substitua `conv-xxx-xxx` pelo valor real de `conversation_id` que veio na primei
 
 O mock gera respostas fixas/simuladas com base no conteúdo da última mensagem e no histórico da conversa; **não há uso de IA real nem chamadas externas**.
 
-## Estrutura do projeto
+## 📁 Estrutura do Projeto
 
 ```
 cmd/server/main.go
@@ -141,6 +141,13 @@ Dockerfile
 README.md
 ```
 
-## Licença
+## 👨‍💻 Autor
 
-Uso interno / educacional.
+**Felipe Bufelli**
+
+- GitHub: [@felipebufelli](https://github.com/felipebufelli)
+
+---
+## 📄 Licença
+
+Este projeto foi desenvolvido exclusivamente para fins de avaliação técnica no processo seletivo da NeoSpace.
